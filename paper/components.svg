@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440" role="img" aria-labelledby="title desc">
+<title id="title">The zero component test</title><desc id="desc">Two sketches of return controls with identical symbols. Left: regular returns can approach zero from other components. Right: a regular return belongs to the component of zero. The criterion is required at every time and budget.</desc>
+<defs>
+ <pattern width="34" height="34" patternUnits="userSpaceOnUse" id="grid"><path d="M34 0H0V34" fill="none" stroke="#38536B" stroke-width="1" opacity=".35"/></pattern>
+ <radialGradient id="wash" cx="76%" cy="30%" r="74%"><stop stop-color="#12384A"/><stop offset="1" stop-color="#0C192B"/></radialGradient>
+ <linearGradient id="spectrum" x1="0%" x2="94%" y1="50%" y2="20%"><stop stop-color="#88B6FE"/><stop offset=".64" stop-color="#63ECD2"/><stop offset="1" stop-color="#FFF2CF"/></linearGradient>
+</defs>
+<rect width="1080" height="440" rx="22" fill="url(#wash)"/>
+<rect width="1080" height="440" rx="22" fill="url(#grid)"/>
+<text x="42" y="51" fill="#59E6CA" font-family="Consolas, Menlo, monospace" font-weight="600" font-size="19" letter-spacing="1" text-anchor="start">MATHDISCOVERY    /    002</text>
+<text x="1038" y="51" fill="#B2C6DA" font-family="Consolas, Menlo, monospace" font-weight="500" font-size="19" letter-spacing="1" text-anchor="end">THE ZERO COMPONENT</text>
+<path d="M42 74H1038" fill="none" stroke="#456076" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<text x="44" y="127" fill="#F6F9F9" font-family="Georgia, Times New Roman, serif" font-weight="600" font-size="37" letter-spacing="0" text-anchor="start">Close to zero</text>
+<text x="565" y="127" fill="#F6F9F9" font-family="Georgia, Times New Roman, serif" font-weight="600" font-size="37" letter-spacing="0" text-anchor="start">Connected to zero</text>
+<path d="M539 103V337" fill="none" stroke="#50667C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M83 215C49 251 69 308 130 302S187 254 210 242S198 193 169 195S118 180 83 215Z" fill="#1B3A5C" stroke="#87CEFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<ellipse cx="398" cy="240" rx="84" ry="65" fill="#15454A" stroke="#65BEB6" stroke-width="2"/>
+<path d="M398 231l9 9 -9 9 -9 -9Z" fill="#59E6CA" stroke="#59E6CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<ellipse cx="277" cy="241" rx="28" ry="50" fill="#15454A" stroke="#65BEB6" stroke-width="2"/>
+<path d="M277 232l9 9 -9 9 -9 -9Z" fill="#59E6CA" stroke="#59E6CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<ellipse cx="237" cy="239" rx="7" ry="33" fill="#15454A" stroke="#65BEB6" stroke-width="2"/>
+<path d="M237 235l4 4 -4 4 -4 -4Z" fill="#59E6CA" stroke="#59E6CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<ellipse cx="223" cy="238" rx="2.2" ry="19" fill="#15454A" stroke="#65BEB6" stroke-width="2"/>
+<path d="M223 236l2 2 -2 2 -2 -2Z" fill="#59E6CA" stroke="#59E6CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="203" cy="238" r="8" fill="#0C1A2B" stroke="#F6F9F9" stroke-width="3"/>
+<path d="M624 202C580 225 593 301 660 298S748 249 819 265S931 330 978 277S958 166 890 176S813 207 747 194S667 168 624 202Z" fill="#1B3A5C" stroke="#87CEFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M705 239Q790 205 893 234" fill="none" stroke="#B2C6DA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" stroke-dasharray="4 8"/>
+<circle cx="705" cy="239" r="9" fill="#0C1A2B" stroke="#F6F9F9" stroke-width="3"/>
+<path d="M893 223l11 11 -11 11 -11 -11Z" fill="#59E6CA" stroke="#59E6CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<path d="M42 350H1038" fill="none" stroke="#456076" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<circle cx="59" cy="394" r="8" fill="#0C1A2B" stroke="#F6F9F9" stroke-width="3"/>
+<text x="83" y="402" fill="#F6F9F9" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="23" letter-spacing="0" text-anchor="start">zero control</text>
+<path d="M313 385l9 9 -9 9 -9 -9Z" fill="#59E6CA" stroke="#59E6CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<text x="338" y="402" fill="#F6F9F9" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="23" letter-spacing="0" text-anchor="start">regular return</text>
+<text x="1037" y="402" fill="#B2C6DA" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" letter-spacing="0" text-anchor="end">One time and budget   /   schematic</text>
+</svg>
