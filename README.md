@@ -1,30 +1,42 @@
-# Loop connectivity and continuous steering
+[← MathDiscovery](https://github.com/spikeyang1030-maker/MathDiscovery)　**002**　·　Nonlinear control　·　[中文](#中文)
 
-**MathDiscovery 002** · Nonlinear control · Lean 4.24.0 and mathlib v4.24.0 · Local check passed
+# A loop criterion for continuous steering
 
-[Theorem and proof guide](guide.pdf) · [Lean theorem](Loops/Theorem.lean) · [Definitions](Loops/Statements.lean) · [Verification log](verification.txt) · [Research index](https://github.com/spikeyang1030-maker/MathDiscovery)
+**We prove five equivalent conditions for continuous steering in Lean 4.** Under the small-control local controllability assumptions below, continuous null selection through zero is equivalent to finding a regular return in the connected component of zero for every positive time and budget.
 
-For a control-affine system, a return control starts at the equilibrium and ends there. The issue is whether arbitrarily small **regular** returns can be found **in the connected component of zero**. Regularity means the derivative of the endpoint with respect to the control is onto.
+**主要成果**　证明回路连通性等价定理。在下述假设下，连续选取归零控制的问题可化为检查零控制所在的连通分支是否包含正则回路。Lean 4 本地检查已通过，待独立复现。
 
-The theorem uses a finite-dimensional real state space, a real Banach input space, locally C¹ coefficients and an equilibrium at zero. Small-control STLC means that for every ε > 0 every ordered pair of sufficiently small states can be joined in exactly ε units of time with essential control bound ε. Fix any exponent 1 ≤ p ≤ ∞. The budget uses the Lᵖ norm. Connectivity always uses the **relative strong L¹ topology**.
+[**Theorem in Lean**](Loops/Theorem.lean#L79-L95)　·　[Proof guide PDF](paper/guide.pdf)　·　[Source map](Loops/)　·　[Verification log](paper/verification.txt)　·　[Reproduce](#reproduce)
 
-## Five equivalent conditions
+> **Local check passed**　Lean 4.24.0 · mathlib v4.24.0 · 44 modules · 45 axiom checks. Independent reproduction and human review are pending. [The counterexample in 001](https://github.com/spikeyang1030-maker/Coron-Conjecture) is outside this check.
 
-Each property is required for every positive duration. Radii may depend on that duration. See [the precise quantifiers](Loops/Statements.lean).
+## Which component contains the regular returns?
 
-| Lean name | Meaning |
-| --- | --- |
-| `A_null` | An L¹-continuous local null selection takes zero to zero and tends to zero in Lᵖ at the origin. |
-| `B` | After any positive waiting time, the zero-padding map on small loops contracts to zero within a prescribed loop budget, fixing zero. |
-| `C` | After doubling the duration by waiting, all sufficiently small loops lie in the zero component for a prescribed budget. |
-| `D` | For every positive budget the zero component contains a regular return. |
-| `E` | A joint local steering map is Lᵖ-continuous in both endpoints, vanishes at the zero pair and is regular at every other pair. |
+A **return** is an input that steers the equilibrium back to itself. It is **regular** if changing the input can move the endpoint in every direction to first order. Small-control local controllability already supplies arbitrarily small regular returns. The question is which connected component they occupy.
 
-[Local.five](Loops/Theorem.lean) also proves equivalence with joint steering without the regularity clause. **D implies E even without STLC.** STLC alone gives arbitrarily small regular returns, with no component specified. Each exponent is treated separately.
+![Two schematic sets of return controls. A diamond may be close to the zero control yet in a different component.](paper/components.svg)
 
-## Check the proof
+Each point represents a whole input. On the left, the regular returns shown lie in other components. On the right, one belongs to the component of zero. The criterion requires the right-hand property for **every** time and budget. The picture illustrates one test. The theorem assumes no path connectedness.
 
-Use a clean checkout on Linux with Git, Python 3, and [elan](https://github.com/leanprover/elan) on PATH. Allow network access for Lean, the pinned dependencies and the mathlib cache. Run from the repository root.
+## Five ways to recognize continuous steering
+
+Consider a control-affine system with locally C¹ coefficients near zero, a finite-dimensional real state space, a real Banach input space and a zero-input equilibrium at zero. Assume small-control two-point STLC. For every ε > 0, all sufficiently small ordered pairs of states can be joined in exactly ε units of time with essential control bound ε.
+
+Fix any 1 ≤ p ≤ ∞. The budget is an open Lᵖ ball. Connectedness uses the **relative strong L¹ topology**. All conditions apply at every positive time. Local domains may depend on the time. See [the formal definitions](Loops/Statements.lean).
+
+| Condition | Meaning |
+| :--- | :--- |
+| **A** · Null selection | An L¹-continuous choice sends nearby initial states to zero, uses zero control at zero and tends to zero in Lᵖ there. |
+| **B** · Contraction | After any positive wait, the zero-padding map on sufficiently small loops contracts to zero within any prescribed loop budget, fixing zero. |
+| **C** · Double time | After an equal wait, all sufficiently small loops lie in the zero component for any prescribed budget. |
+| **D** · Regular return | For every budget the zero component contains a return at which the endpoint derivative in the input is onto. |
+| **E** · Joint steering | A joint Lᵖ-continuous choice steers nearby endpoint pairs. It vanishes at the zero pair and is regular at every other pair. |
+
+[**D implies E**](Loops/Theorem.lean#L72-L75) even without STLC. The construction uses [finite chains](Loops/Chain.lean) to obtain approximate paths inside the ambient control space. [Alternating corrections](Loops/Bridge.lean) restore the endpoints. [Radial gluing](Loops/Radial.lean) joins the choices as the endpoints approach zero. The theorem also gives equivalence with joint steering without the regularity clause.
+
+## Reproduce
+
+From a clean checkout on Linux with Python 3, Git and [elan](https://github.com/leanprover/elan) on PATH, allow access to the pinned dependencies and mathlib cache. Run at repository root.
 
 ```sh
 sha256sum -c SHA256SUMS.txt
@@ -32,25 +44,21 @@ lake exe cache get
 python3 -B verify.py
 ```
 
-The expected final status line before the source hashes is `PASS 44 modules, 45 axiom checks`. The script builds every project module in a fresh temporary directory, treats warnings as errors and limits the printed axiom dependencies to `propext`, `Classical.choice` and `Quot.sound`. For normal interactive use, run `lake build Loops`.
+The expected status is `PASS 44 modules, 45 axiom checks` followed by source hashes. [verify.py](verify.py) rebuilds the project modules in a fresh output directory with warnings as errors. The [axiom audit](Loops.lean) permits only `propext`, `Classical.choice` and `Quot.sound`. The published run used an existing compiled mathlib cache. For interactive work use `lake build Loops`.
 
-The published [local log](verification.txt) used an existing compiled mathlib cache. Its 47 file hashes cover the 44 Lean modules, the verifier, the Lake configuration and the toolchain file. The [release file manifest](SHA256SUMS.txt) also covers the dependency lockfile and documentation. The log records a local run, with independent reproduction pending.
+| Folder | Start here |
+| :--- | :--- |
+| [**Loops/**](Loops/) · Lean modules | [System](Loops/Cutoff.lean) · [STLC](Loops/LocalSTLC.lean) · [Statements](Loops/Statements.lean) · [Main theorem](Loops/Theorem.lean) |
+| [**paper/**](paper/) · Documents | [Guide](paper/guide.pdf) · [LaTeX](paper/guide.tex) · [Log](paper/verification.txt) · [Schematic](paper/components.svg) |
 
-## How to audit the result
+The Lake entry point, toolchain, dependency lock and verifier remain at the root. [v1](https://github.com/spikeyang1030-maker/Loop-Connectivity/releases/tag/v1) preserves the original files and checksums.
 
-1. Read the system, normalized integral trajectories and two-point STLC in [Cutoff.lean](Loops/Cutoff.lean). Check [LocalSTLC.lean](Loops/LocalSTLC.lean) and [Statements.lean](Loops/Statements.lean) against the intended control problem.
-2. Check `Loops.PathSpace.Local.endpoint_near`, `regularReturn`, `D_to_E` and `five` in [Theorem.lean](Loops/Theorem.lean). The abstract flow assumptions are discharged in the local theorem.
-3. Follow the [proof guide](guide.pdf) and [source](guide.tex). For the main constructive step, see [Chain](Loops/Chain.lean), [Chart](Loops/Chart.lean), [Bridge](Loops/Bridge.lean), [Radial](Loops/Radial.lean) and [Steering](Loops/Steering.lean).
-4. Inspect [Loops.lean](Loops.lean) for the assertions audited by [verify.py](verify.py). To rebuild the guide with Tectonic, run `SOURCE_DATE_EPOCH=1797120000 tectonic guide.tex`.
+## 中文
 
-## Contributions and limits
+**回路连通性等价定理。** 在上述小控制局部可控等假设下，连续选择归零控制且在原点取零，等价于对每个正时长和正预算，零控制所在的连通分支内都有正则回路。每个指数 p 分别讨论，控制大小按 Lᵖ 约束，连通性按强 L¹ 相对拓扑判断，归零控制在原点还要按 Lᵖ 趋零。
 
-[spikeyang1030-maker](https://github.com/spikeyang1030-maker) initiated and directed the project, asking for a general criterion beyond a single counterexample. ChatGPT and Codex developed the arguments, formalization, verification script and exposition. The initiator has not independently verified the mathematics. The fit between the formal definitions and the intended problem, the exposition and the prior literature remain open to independent review.
+难处在于仅有连通性，未必有一条连接两点的连续道路。证明先用有限链做出近似路径，再交替修正终点，最终得到同时依赖起点和终点的连续选择。[中文图解](https://github.com/spikeyang1030-maker/MathDiscovery/tree/main/stories/01-control#中文) · [检查 Lean 代码](Loops/Theorem.lean)
 
-Lean checks the formal statements in this project. **The polynomial example in project 001 and its periodic feedback claim are outside this verification.** No claim of first discovery or external certification is made.
+## Credit and scope
 
-## 中文说明
-
-回路是从平衡点出发又回到平衡点的控制。关键在于任意小的预算内，零控制所在的连通分支能否容纳正则回路。控制大小按 Lᵖ 约束，连通性按强 L¹ 相对拓扑判断。每个指数分别讨论。
-
-项目发起人负责选题和指导。AI 完成主要数学推导、Lean 形式化与文稿。已在本地完成核验，尚待独立复现和人工审阅。核验范围仅限本仓库形式化的命题，不含十二维反例及反馈结论。
+[spikeyang1030-maker](https://github.com/spikeyang1030-maker) initiated and directed the research, asking for a general criterion beyond one example. ChatGPT and Codex developed the arguments, Lean code, checks and exposition. The initiator has not independently verified the mathematics. The formal definitions, their match to the intended problem and the prior literature remain open to review. No priority claim is made.
