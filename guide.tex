@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Loop connectivity and continuous steering},pdfauthor={},pdfsubject={A guide to a Lean 4 formalization}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\src}[2]{\href{https://github.com/spikeyang1030-maker/Loop-Connectivity/blob/main/Loops/#1.lean}{\emph{#2}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\makeatletter
+\def\ps@record{\let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize MathDiscovery 002\quad AI-generated proof guide\quad Independent review pending\hfil\thepage}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\begin{document}
+\pagestyle{record}
+\begin{center}
+{\LARGE\bfseries Loop connectivity and continuous steering\par}
+\medskip
+{\large A guide to the Lean 4 proof \quad Version 1}
+\end{center}
+
+\noindent A small control may return the system to equilibrium and allow
+local corrections of the endpoint. To make the controls themselves tend
+continuously to zero, it matters \emph{which connected component} contains
+such a return. This note explains the formal theorem and its proof.
+
+\section*{Setting}
+Let $X$ be a finite-dimensional real normed space and $W$ a real Banach
+space. Consider $\dot y=f(y)+G(y)u$ with $f(0)=0$ and
+$A(x)(c,v)=cf(x)+G(x)v$ continuous linear in $(c,v)$ and $C^1$ in $x$
+near zero. For time $t>0$ use the normalized integral equation
+\[
+ y(a)=x+t\int_0^a A(y(r))(1,u(r))\,dr,\qquad 0\le a\le1 .
+\]
+Controls are classes modulo equality almost everywhere. Fix $1\le p\le
+\infty$ and use $U=L^p((0,1],W)$. At finite $p$ the physical norm
+is $t^{1/p}$ times the normalized norm. Write $F_t(x,u)=y(1)$ for the
+endpoint. Reaching requires a trajectory. For small data the trajectory
+is unique. Regularity at $(x,u)$ means that $D_u F_t(x,u)$ is onto.
+
+Assume that for every $\varepsilon>0$ some $\delta>0$ allows each ordered
+pair of states of norms below $\delta$ to be joined in time exactly
+$\varepsilon$ with essential bound at most $\varepsilon$ (small-control
+STLC). Give
+\[
+ L_t(e)=\{u\in U:\nm{u}_p<e,\ F_t(0,u)=0\}
+\]
+the relative strong $L^1$ topology. Write $u*0_s$ for appending $s$ units
+of zero control in physical time and rescaling the new interval to unit length.
+
+\section*{Five equivalent conditions}
+\noindent All times and budgets below are positive. The equivalence holds
+for each fixed $p$. Each local selection can have its own domain at each time.
+
+\paragraph{A.} For every $t$, there is an $L^1$-continuous local choice
+$u(x)$ with $F_t(x,u(x))=0$, $u(0)=0$ and $\nm{u(x)}_p\to0$ as $x\to0$.
+
+\paragraph{B.} For all $t,s,e$ some $d>0$ makes the map
+$L_t(d)\to L_{t+s}(e)$, $u\mapsto u*0_s$, homotopic to the constant
+zero map through maps fixing zero.
+
+\paragraph{C.} For all $t,e$ some $d>0$ ensures that every $u\in L_t(d)$
+has $u*0_t$ in the connected component of zero in $L_{2t}(e)$.
+
+\paragraph{D.} For all $t,e$ the connected component of zero in $L_t(e)$
+contains a control regular at the initial state zero.
+
+\paragraph{E.} For every $t$ there is a local $L^p$-continuous choice
+$S(x,z)$ with $F_t(x,S(x,z))=z$, $S(0,0)=0$ and regularity at
+$(x,S(x,z))$ for $(x,z)\ne(0,0)$.
+
+\newpage
+\section*{From a continuous choice to a regular return}
+\noindent The main declarations are in \src{Theorem}{Theorem.lean}.
+The statement also allows E without the regularity clause. In particular,
+D implies E without the STLC assumption. In the other direction STLC
+enters in passing from C to D.
+
+\paragraph{Endpoint analysis.}
+Work first with a $C^1$ cutoff of the coefficients, of compact support.
+For fixed control and time, the integral operator for a trajectory
+anchored at $a$ has an integrable Lipschitz majorant $g(r)$ proportional
+to $t(1+\nm{u(r)})$. In the norm
+$\sup_b e^{-k|b-a|}\nm{y(b)}$ its contraction factor is at most
+\[
+ \sup_{b\in[0,1]}\int_0^1 e^{-k|r-b|}g(r)\,dr .
+\]
+This tends to zero by splitting into $|r-b|<\eta$ and its complement
+and using absolute continuity of the integral on the first set.
+The linearized integral operator obeys the same bound. The implicit
+function theorem applied to the integral residual thus gives $C^1$
+dependence. The residual is $C^1$ by superposition on continuous paths,
+continuous bilinear evaluation against $L^1$ inputs and integration.
+
+Anchoring at the terminal time gives the inverse state map $G_t^*(z,u)$
+for each fixed control. Near zero, both maps are locally Lipschitz in
+state and $L^1$ input by the derivative bound on a small ball. Small
+data stay inside the unchanged region uniformly on a bounded time interval,
+by continuity at zero and compactness in time. A first-exit argument and
+uniqueness up to exit transfer the conclusions to the original system
+after shrinking budgets. See \src{Damping}{Damping},
+\src{Global}{Global}, \src{BeforeExit}{BeforeExit} and \src{Transport}{Transport}.
+
+\paragraph{A to B to C.}
+Keep a fraction $a$ of $u$, apply the selected $s$-time null control
+from the intermediate state and wait for $(1-a)t$. The intermediate
+states are uniformly small for small $d$. The two controls may each be
+given budget $e/2$. The normalized norm of the splice is at most their
+sum. Truncation and moving the second block are continuous in $L^1$,
+including at zero length. The extremes $a=0,1$ give zero and $u*0_s$.
+The zero loop stays fixed. Taking $s=t$ gives C.
+
+\paragraph{C to D.}
+STLC gives arbitrarily small controls between zero and nearby states
+in either direction at any fixed time, by waiting at zero. Induct on the
+desired endpoint rank, simultaneously for every time and budget. Rank
+zero as a lower bound is automatic. Given rank at least $j<\dim X$,
+use a loop of that rank in the first third and wait in the second.
+The two-block endpoint is open at this input by varying the waiting
+block. It retains rank at least $j$ because a fixed following flow is
+invertible in the state. Arbitrarily close inputs of rank at least $j+1$
+can be closed in the last third with a small control, keeping the rank.
+Here one uses a third of the budget for the initial loop, less than two
+thirds for the perturbed two-block input and a third for closing.
+
+\newpage
+\noindent To justify the rank increase, suppose there is no such perturbation.
+Then the two-block endpoint has locally maximal rank $j$ at the point of
+openness. Project onto the image of its derivative there. The projected
+map remains a submersion locally. Its derivative has the same kernel as
+the full derivative by the rank bound. On the local zero fibre of the
+projection the full endpoint is therefore constant, by a submersion chart
+and the mean value theorem. Openness would give all small values in the
+kernel of the projection, a contradiction unless the rank is full.
+The projected differential splits because its target is finite dimensional.
+See \src{OpenRank}{OpenRank} and \src{Return}{Return}.
+Now use C on a regular return of half the desired duration, chosen below
+its source budget. Waiting preserves rank and places the result in the
+required component.
+
+\section*{From connectedness to exact continuous steering}
+\noindent Fix the desired duration $2t$. Write $F=F_t$ and $H=G_t^*$.
+For a regular loop $v$ from D, a right inverse to the endpoint differential
+and the implicit function theorem give a local section $J$ with
+\[
+ F(x,J(x,z))=z,\qquad J(x,F(x,v))=v .
+\]
+The second identity follows by uniqueness of the correction in the chosen
+finite-dimensional slice. Each corrected control is regular by differentiation
+in $z$. Shrink the domain to keep its budget. Let $K$ be another such
+section about a loop $w$.
+
+\paragraph{Approximate paths.}
+A connected component admits finite chains with arbitrarily small $L^1$
+steps, since chain classes are relatively open and closed. Interpolate a
+chain from zero to $w$ by segments in $U$. This gives an $L^p$-continuous
+path $b$ within the budget by convexity. Every point is $L^1$-close to
+a true loop. For small enough budgets the local Lipschitz estimate above
+makes $F(x,b)$ and $H(z,b)$ as small as desired by refining the chain
+and shrinking the endpoint neighborhood. The interpolants need not be loops.
+
+\paragraph{Exact correction.}
+Vary $b$ from zero to $w$ in $J(x,H(z,b))*b$.
+Similarly vary $a$ from zero to $v$ in $a*K(F(x,a),z)$.
+Connect the two final sections by $J(x,m)*K(m,z)$ with $m$ moving on the
+segment from $H(z,w)$ to $F(x,v)$. The fixed-section identities give exact
+agreement at both seams. Each section joins $x$ to $z$ and has at least
+one regular block. The two budgets add. See \src{Chain}{Chain},
+\src{Chart}{Chart} and \src{Bridge}{Bridge}.
+
+\paragraph{Gluing.}
+Choose budgets tending to zero, alternating first-block and last-block
+sections. Join consecutive sections as above on shells
+$r_{n+1}\le\nm{(x,z)}\le r_n$, varying the path parameter linearly in the
+radius. Choose $r_n$ below the domain radius of the $n$th link and at most
+half its predecessor. Adjacent values agree. The budget bound gives
+continuity at zero after assigning zero there. This proves E. Taking $z=0$
+gives A even without regularity. See \src{Radial}{Radial} and
+\src{Steering}{Steering}.
+
+\smallskip
+\noindent\footnotesize
+\href{https://github.com/spikeyang1030-maker/Loop-Connectivity}{Project 002}
+was initiated and directed by spikeyang1030-maker. ChatGPT and Codex developed
+the proofs, Lean code and exposition. The initiator has not independently checked
+the mathematics. Lean checks the formal theorem only. This guide and the
+separate polynomial counterexample remain outside that check.
+\end{document}
